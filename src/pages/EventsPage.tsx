@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { featuredEvent } from '../data/featuredEvent';
+import { durgotsavEvent } from '../data/durgotsavEvent';
 
 const EventsContainer = styled.div`
   max-width: 1200px;
@@ -101,15 +101,14 @@ interface Event {
   rsvpUrl?: string;
 }
 
-const upcomingEvents: Event[] = [
-  {
-    ...featuredEvent,
-    location: `${featuredEvent.location}, ${featuredEvent.address}`
-  }
-];
+const upcomingEvents: Event[] = [];
 
 // Past events list
 const pastEvents: Event[] = [
+  {
+    ...durgotsavEvent,
+    location: `${durgotsavEvent.location}, ${durgotsavEvent.address}`
+  },
   {
     id: 2,
     title: 'Saraswati Bani Bandana 2026 - contact for tickets',
@@ -164,6 +163,7 @@ const EventsPage: React.FC = () => {
   return (
     <EventsContainer>
       <Heading>Upcoming Events</Heading>
+      {upcomingEvents.length === 0 && <p>No upcoming events at this time. Please check back soon.</p>}
       
       <EventsGrid>
         {upcomingEvents.map(event => (
@@ -194,7 +194,7 @@ const EventsPage: React.FC = () => {
       <Heading style={{ marginTop: '3rem' }}>Past Events</Heading>
       <EventsGrid>
         {pastEvents.map(event => (
-          <EventCard key={event.id}>
+          <EventCard key={event.id} $poster={Boolean(event.rsvpUrl)}>
             <img src={event.image || '/images/placeholder.svg'} alt={event.title} />
             <EventContent>
               <h3>{event.title}</h3>
@@ -204,7 +204,9 @@ const EventsPage: React.FC = () => {
               <EventDetails>
                 <span>📍 {event.location}</span>
               </EventDetails>
+              {event.schedule && <EventDetails><span>Schedule: {event.schedule}</span></EventDetails>}
               <p>{event.description}</p>
+              {event.rsvpUrl && <p><a href={event.image} target="_blank" rel="noopener noreferrer">View Full Poster</a></p>}
             </EventContent>
           </EventCard>
         ))}
