@@ -14,6 +14,13 @@ module.exports = {
   module: {
     rules: [
       {
+        test: /\.pdf$/i,
+        type: 'asset/resource',
+        generator: {
+          filename: 'educational-archive/[name][ext]'
+        }
+      },
+      {
         test: /\.(ts|tsx)$/,
         use: 'ts-loader',
         exclude: /node_modules/
