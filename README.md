@@ -1,4 +1,16 @@
 # BFSWebsite
+
+## Educational Archive
+
+The **Educational Archive** navigation tab opens `/educational-archive`. Each PDF
+appears in a responsive file card with its original filename, an **Open PDF**
+link (new tab), and a **Download** link.
+
+Archive PDFs are stored in `src/assets/educational-archive`. To add a file, keep
+its original filename and add its import and entry in
+`src/pages/EducationalArchivePage.tsx`. Webpack includes the PDFs in the build
+under `dist/educational-archive`, so the links work on the deployed site.
+
     1  ls
     2  git clone https://github.com/RidipDe/BFSWebsite
     3  node start

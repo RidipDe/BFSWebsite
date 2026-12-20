@@ -11,6 +11,7 @@ import EventsPage from './pages/EventsPage';
 import ContactPage from './pages/ContactPage';
 import DonationPage from './pages/DonationPage';
 import CommunityPartnersPage from './pages/CommunityPartnersPage';
+import EducationalArchivePage from './pages/EducationalArchivePage';
 import { theme } from './styles/theme';
 import GlobalStyle from './styles/theme';
 
@@ -54,6 +55,7 @@ const App: React.FC = () => {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/donate" element={<DonationPage />} />
               <Route path="/partners" element={<CommunityPartnersPage />} />
+              <Route path="/educational-archive" element={<EducationalArchivePage />} />
             </Routes>
           </MainContent>
           <Footer />

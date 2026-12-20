@@ -25,7 +25,7 @@ const Logo = styled(Link)`
   color: ${theme.colors.primary};
   text-decoration: none;
   min-width: 0;
-  flex: 1;
+  flex: 1 1 240px;
   line-height: 1.3;
   overflow-wrap: normal;
 `;
@@ -142,6 +142,7 @@ const Navbar: React.FC = () => {
           <NavLink to="/partners">Partners</NavLink>
           <NavLink to="/gallery/directories">Gallery</NavLink>
           <NavLink to="/events">Events</NavLink>
+          <NavLink to="/educational-archive" aria-current={pathname === '/educational-archive' ? 'page' : undefined}>Educational Archive</NavLink>
           <NavLink to="/contact">Contact</NavLink>
           <NavLink to="/donate">Donate</NavLink>
         </NavLinks>
